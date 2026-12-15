@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c12">
+  <title>Referee AI - Matchday Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">✦</span>
+        <span>Referee <b>AI</b></span>
+      </a>
+
+      <button class="new-review" id="newReviewBtn">
+        <span>＋</span> New review
+      </button>
+
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" id="chatNav">
+        <span>◫</span> Chat assistant
+      </button>
+
+      <div class="side-label recent-label">RECENT REVIEWS</div>
+      <div id="recentList" class="recent-list">
+        <p class="empty-recent">Your recent reviews will show up here.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="avatar">RA</div>
+        <div>
+          <strong>Referee Assistant</strong>
+          <small>Matchday workspace</small>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">MATCHDAY ASSISTANT</span>
+          <span class="slash">/</span>
+          <strong>New review</strong>
+        </div>
+        <div class="preview-pill">
+          <span></span> Preview mode
+        </div>
+      </header>
+
+      <section class="content" id="workspace">
+        <div class="hero">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="sparkle">✦ <span>✧</span></div>
+
+          <div class="hero-copy">
+            <div class="eyebrow purple">YOUR MATCHDAY COPILOT</div>
+            <h1>
+              Make the close call<br>
+              <em>with confidence.</em>
+            </h1>
+            <p>
+              Ask a rule question, describe the moment,
+              or add a video clip to get started.
+            </p>
+          </div>
+
+          <div class="hero-symbol">
+            <div class="symbol-ring"></div>
+            <div class="whistle">◉</div>
+            <div class="symbol-star">✦</div>
+          </div>
+        </div>
+
+        <div class="prompt-row">
+          <button class="suggestion" data-prompt="Explain a referee decision">
+            <span>✧</span> Explain a referee decision <b>↗</b>
+          </button>
+          <button class="suggestion" data-prompt="What rule applies here?">
+            <span>⌘</span> What rule applies here? <b>↗</b>
+          </button>
+          <button class="suggestion" data-prompt="Help me review this moment">
+            <span>◷</span> Help me review this moment <b>↗</b>
+          </button>
+        </div>
+
+        <form class="review-card" id="reviewForm">
+          <label for="question">YOUR QUESTION OR MATCH CONTEXT</label>
+
+          <textarea
+            id="question"
+            placeholder="Describe the incident, ask about a rule, or explain what happened on the pitch..."
+            rows="4"
+          ></textarea>
+
+          <div class="form-bottom">
+            <div class="upload-area">
+              <input type="file" id="videoInput" accept="video/*" hidden>
+              <button type="button" class="upload-btn" id="uploadBtn">
+                <span>＋</span> Add video
+              </button>
+              <span class="file-hint">MP4, MOV and more</span>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+              Start review <span>→</span>
+            </button>
+          </div>
+
+          <div id="filePreview" class="file-preview" hidden>
+            <div class="file-icon">▶</div>
+            <div class="file-details">
+              <strong id="fileName"></strong>
+              <small id="fileSize"></small>
+            </div>
+            <button type="button" id="removeVideo" class="remove-btn">×</button>
+          </div>
+
+          <p class="privacy-note">
+            <span>ⓘ</span>
+            Preview only — messages and video names stay in this page session.
+          </p>
+        </form>
+
+        <section class="guide">
+          <div class="guide-heading">
+            <span class="eyebrow purple">QUICK GUIDE</span>
+            <span class="guide-line"></span>
+            <span class="eyebrow">A SECOND SET OF EYES</span>
+          </div>
+
+          <h2>Review the moment.<br><em>Understand the call.</em></h2>
+
+          <div class="guide-grid">
+            <article>
+              <div class="guide-icon">▣</div>
+              <h3>Two ways to start</h3>
+              <p>Add a video or ask in text. Share the moment you want to review.</p>
+            </article>
+
+            <article>
+              <div class="guide-icon">◷</div>
+              <h3>Helpful context</h3>
+              <p>Add the timestamp and what you noticed to make a review easier to follow.</p>
+            </article>
+
+            <article>
+              <div class="guide-icon">✧</div>
+              <h3>Built for better calls</h3>
+              <p>Organise your match questions and keep each review easy to revisit.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="result-view" id="resultView" hidden>
+        <button class="back-btn" id="backBtn">← Back to workspace</button>
+
+        <div class="result-heading">
+          <span class="eyebrow purple">REVIEW CREATED</span>
+          <h1>Your match review</h1>
+          <p>Review details are shown below.</p>
+        </div>
+
+        <div class="result-card">
+          <div class="result-meta">
+            <span class="status-dot"></span> LOCAL PREVIEW
+          </div>
+
+          <h2>Incident details</h2>
+          <p id="resultQuestion"></p>
+
+          <div id="resultVideoWrap" class="result-video-wrap" hidden>
+            <video id="resultVideo" controls></video>
+          </div>
+
+          <div class="analysis-placeholder">
+            <span>✧</span>
+            <div>
+              <strong>AI analysis is not connected yet</strong>
+              <p>
+                Connect an AI backend to analyse incidents automatically.
+                This version only previews your selected video locally.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
